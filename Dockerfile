@@ -1,4 +1,4 @@
-FROM golang:alpine AS Builder
+FROM golang:1.26-alpine AS Builder
 
 ARG path=selks
 
