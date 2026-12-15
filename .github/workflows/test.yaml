@@ -63,11 +63,12 @@ jobs:
                   sudo apt-get update
                   sudo apt-get install -y bats
 
-            - name: Install stamusctl
+            - name: Install nmxstamusctl
               run: |
-                  LATEST=$(curl -s https://api.github.com/repos/StamusNetworks/stamusctl/releases/latest | grep tag_name | cut -d '"' -f 4)
-                  curl -sL "https://github.com/StamusNetworks/stamusctl/releases/download/${LATEST}/stamusctl-linux-amd64" -o /usr/local/bin/stamusctl
-                  chmod +x /usr/local/bin/stamusctl
+                  curl -fsSL "https://github.com/SemBi0s/netmetrix_stamusctl/releases/latest/download/nmxstamusctl-linux-amd64" -o /usr/local/bin/nmxstamusctl
+                  chmod +x /usr/local/bin/nmxstamusctl
+                  nmxstamusctl version
+                  echo "STAMUSCTL_BIN=nmxstamusctl" >> "$GITHUB_ENV"
 
             - name: Download test PCAP (if provided)
               if: github.event.inputs.pcap_url != ''
